@@ -20,7 +20,7 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Low RAM | +270% quickhack upload speed when an upload starts below 5 RAM |
 | Blackwall Gateway | A fatal hit refunds 90% of the RAM spent on that upload, rounded down |
 | Double Script | 25% chance after a manually uploaded quickhack to apply a random compatible script installed in the deck to the same target. The extra script is free. Cooldown is 45 seconds. |
-| Blackwall Contagion | After a Gateway kill, jumps to the nearest eligible enemy within 35 m of the last victim, up to five times. Each jump costs 6 RAM. The 120-second cooldown starts on the first paid jump. |
+| Blackwall Contagion | After each Gateway kill, jumps to the nearest eligible enemy within 35 m of the last victim. Each jump costs 6 RAM. The 120-second cooldown starts on the first paid jump. |
 | Emergency Synapse Burnout | An enemy hit that takes V from at least 25% health to below 25% instantly applies Tier 5 Synapse Burnout to the attacker for free. Cooldown is 55 seconds. |
 | Emergency Memory Wipe | When an eligible enemy's detection rises above 50%, instantly applies Tier 4 Memory Wipe to that enemy for free. Cooldown is 125 seconds and starts on a successful cast. |
 | Dead Man's Switch | After Second Heart revives V, triggers Kerenzikov and its normal cooldown, then sends a free Blackwall Gateway wave at hostile enemies fighting V within 75 m. Cooldown is 150 seconds and starts when the chain begins. |

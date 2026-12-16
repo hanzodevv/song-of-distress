@@ -21,6 +21,8 @@ public func NextBlackwallContagionJump(actionID: TweakDBID) -> TweakDBID {
     case t"QuickHack.BlackwallHackBounce4":
       return t"QuickHack.BlackwallHackBounce5";
     case t"QuickHack.BlackwallHackBounce5":
+    case t"QuickHack.BlackwallHackBounce6":
+      // Reuse the final record's upload time for every subsequent jump.
       return t"QuickHack.BlackwallHackBounce6";
   };
   return TDBID.None();

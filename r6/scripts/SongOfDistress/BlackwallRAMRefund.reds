@@ -34,7 +34,7 @@ private let m_songOfDistressGatewayEffector: Bool;
 public let m_songOfDistressGatewayCast: ref<BlackwallGatewayCast>;
 
 public func IsBlackwallGatewayAction(actionID: TweakDBID) -> Bool {
-  return actionID == t"QuickHack.BlackwallHackBounce6" || TDBID.IsValid(NextBlackwallContagionJump(actionID));
+  return TDBID.IsValid(NextBlackwallContagionJump(actionID));
 }
 
 @wrapMethod(BaseScriptableAction)
