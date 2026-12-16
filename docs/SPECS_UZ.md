@@ -25,7 +25,7 @@
 | Blackwall RAM qaytarishi | `Blackwall Gateway` tomonidan o'ldirilgan dushman | Yuborishda sarflangan RAMning `90%` qaytariladi | Yo'q |
 | Ikki skript | Oddiy skriptni o'tkazish (`Blackwall Gateway` emas) | Tasodifiy o'rnatilgan skriptni yuborish `25%` ehtimoli (`Blackwall Gateway` dan bundan mustasna); proc takroriy proc chaqirmaydi | `45 s` |
 | Favqulodda "Sinaps yonishi" | Mos hujumchining zarbasi V ning HPsini kamida `25%` dan `25%` dan pastga tushirsa | Hujumchiga "Sinaps yonishi" darhol avtomatik qo'llanadi | `55 s` |
-| `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | `15 m` radiusda, `5` tagacha nishonga tarqaladi; har bir sakrash RAM sarflaydi | `120 s` |
+| `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | Oxirgi qurbon atrofida `35 m` radiusdagi eng yaqin mos dushmanga `5` martagacha sakraydi. Har bir sakrash `6 RAM` turadi | `120 s` |
 | Favqulodda "So'kilish" | V ning aniqlanishi 50% dan oshsa | Aynan `1` ta aniqlayotgan dushmanga avto-o'tkazish "So'kilish" | `125 s` |
 | `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (va uning odatiy TK) → V ga hujum qilayotgan dushmanlarga `75 m` radiusda bepul `Blackwall Gateway` to'lqini | `150 s` |
 

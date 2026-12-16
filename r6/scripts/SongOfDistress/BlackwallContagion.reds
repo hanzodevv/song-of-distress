@@ -1,16 +1,12 @@
 module SongOfDistress
 
 public class BlackwallContagionJump extends Event {
-  public let origin: wref<NPCPuppet>;
   public let position: Vector4;
   public let actionID: TweakDBID;
 }
 
 @addField(PlayerPuppet)
 public let m_songOfDistressContagionPendingUntil: Float;
-
-@addField(EffectExecutor_Spread)
-private let m_songOfDistressContagionHandled: Bool;
 
 public func NextBlackwallContagionJump(actionID: TweakDBID) -> TweakDBID {
   switch actionID {
@@ -36,56 +32,28 @@ private func IsContagionCoolingDown(player: wref<PlayerPuppet>) -> Bool {
 }
 
 private func BlackwallContagionRadius() -> Float {
-  return 15.0;
+  return 35.0;
 }
+
+@if(ModuleExists("Codeware"))
+public func LogBlackwallContagion(message: String) -> Void {
+  ModLog(n"SongOfDistress", "Blackwall Contagion: " + message);
+}
+
+@if(!ModuleExists("Codeware"))
+public func LogBlackwallContagion(message: String) -> Void {}
 
 public func QueueBlackwallContagion(player: wref<PlayerPuppet>, victim: wref<NPCPuppet>, completedActionID: TweakDBID) -> Void {
   let nextActionID = NextBlackwallContagionJump(completedActionID);
-  if !TDBID.IsValid(nextActionID) || !HasSongOfDistressEquipped(player)
-    || (nextActionID == t"QuickHack.BlackwallHackBounce2" && IsContagionCoolingDown(player)) {
+  if !TDBID.IsValid(nextActionID) || !HasSongOfDistressEquipped(player) {
     return;
   };
 
   let jump = new BlackwallContagionJump();
-  jump.origin = victim;
   jump.position = victim.GetWorldPosition();
   jump.actionID = nextActionID;
-  // Allow the killing upload's RAM refund to reach the stat pool before trying to pay for the jump.
-  GameInstance.GetDelaySystem(player.GetGame()).DelayEventNextFrame(player, jump);
-}
-
-@addMethod(PlayerPuppet)
-protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagionJump>) -> Bool {
-  if !HasSongOfDistressEquipped(this) || !IsDefined(evt.origin) {
-    return false;
-  };
-
-  let action = TweakDBInterface.GetObjectActionRecord(evt.actionID);
-  let spread = TweakDBInterface.GetSpreadEffectorRecord(t"QuickHack.BlackWallHack_inline4");
-  if !IsDefined(action) || !IsDefined(spread)
-    || (evt.actionID == t"QuickHack.BlackwallHackBounce2" && IsContagionCoolingDown(this)) {
-    return false;
-  };
-
-  let effect = GameInstance.GetGameEffectSystem(this.GetGame()).CreateEffectStatic(
-    n"forceVisionAppearanceOnNPC", spread.EffectTag(), this
-  );
-  if !IsDefined(effect) {
-    return false;
-  };
-
-  let data = effect.GetSharedData();
-  let keys = GetAllBlackboardDefs().EffectSharedData;
-  let radius = BlackwallContagionRadius();
-  EffectData.SetVector(data, keys.position, evt.position);
-  EffectData.SetFloat(data, keys.radius, radius);
-  EffectData.SetFloat(data, keys.maxPathLength, radius * 2.0);
-  EffectData.SetEntity(data, keys.entity, evt.origin);
-  EffectData.SetVariant(data, keys.statusEffect, ToVariant(action));
-  EffectData.SetInt(data, keys.attackNumber, 1);
-  EffectData.SetBool(data, keys.debugBool, false);
-  EffectData.SetName(data, keys.slotName, n"SongOfDistressBlackwallContagion");
-  return effect.Run();
+  // Give the stat pool time to apply the refund before checking available RAM.
+  GameInstance.GetDelaySystem(player.GetGame()).DelayEvent(player, jump, 0.10, false);
 }
 
 @wrapMethod(SpreadInitEffector)
@@ -107,7 +75,7 @@ protected func ActionOn(owner: ref<GameObject>) -> Void {
 }
 
 private func IsValidContagionTarget(target: wref<NPCPuppet>, player: wref<PlayerPuppet>, action: wref<ObjectAction_Record>) -> Bool {
-  if !IsDefined(target) || !target.IsQuickHackAble() || !ScriptedPuppet.IsActive(target)
+  if target.IsDead() || !ScriptedPuppet.IsActive(target) || !target.IsQuickHackAble() || !target.IsAggressive()
     || Equals(GameObject.GetAttitudeTowards(target, player), EAIAttitude.AIA_Friendly) {
     return false;
   };
@@ -130,6 +98,12 @@ private func IsValidContagionTarget(target: wref<NPCPuppet>, player: wref<Player
     return false;
   };
 
+  let targetPrereqs: array<wref<IPrereq_Record>>;
+  action.TargetPrereqs(targetPrereqs);
+  if !RPGManager.CheckPrereqs(targetPrereqs, target) {
+    return false;
+  };
+
   let prereqs: array<wref<ObjectActionPrereq_Record>>;
   action.TargetActivePrereqs(prereqs);
   for prereq in prereqs {
@@ -142,59 +116,70 @@ private func IsValidContagionTarget(target: wref<NPCPuppet>, player: wref<Player
   return true;
 }
 
-@wrapMethod(EffectExecutor_Spread)
-public final func Process(ctx: EffectScriptContext, applierCtx: EffectExecutionScriptContext) -> Bool {
-  let data = EffectScriptContext.GetSharedData(ctx);
-  let keys = GetAllBlackboardDefs().EffectSharedData;
-  let marker: CName;
-  if !EffectData.GetName(data, keys.slotName, marker) || NotEquals(marker, n"SongOfDistressBlackwallContagion") {
-    return wrappedMethod(ctx, applierCtx);
-  };
-
-  let player = this.m_player;
-  let record = this.m_objectActionRecord;
-  if this.m_songOfDistressContagionHandled || !HasSongOfDistressEquipped(player)
-    || !IsDefined(record) || StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.SmasherICE_DisableCyberdeck") {
+@addMethod(PlayerPuppet)
+protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagionJump>) -> Bool {
+  if !HasSongOfDistressEquipped(this) || !ScriptedPuppet.IsAlive(this)
+    || StatusEffectSystem.ObjectHasStatusEffect(this, t"BaseStatusEffect.SmasherICE_DisableCyberdeck") {
     return false;
   };
 
-  let firstJump = record.GetID() == t"QuickHack.BlackwallHackBounce2";
-  if firstJump && IsContagionCoolingDown(player) {
+  let firstJump = evt.actionID == t"QuickHack.BlackwallHackBounce2";
+  if firstJump && IsContagionCoolingDown(this) {
+    LogBlackwallContagion("first jump blocked by cooldown");
     return false;
   };
 
-  let target = EffectExecutionScriptContext.GetTarget(applierCtx) as NPCPuppet;
-  let position: Vector4;
-  if !EffectData.GetVector(data, keys.position, position) {
+  let record = TweakDBInterface.GetObjectActionRecord(evt.actionID);
+  if !IsDefined(record) {
+    LogBlackwallContagion("missing jump action");
     return false;
   };
-  if !IsValidContagionTarget(target, player, record)
-    || Vector4.Distance(position, target.GetWorldPosition()) > BlackwallContagionRadius() {
-    return true;
+
+  let game = this.GetGame();
+  let playerID = Cast<StatsObjectID>(this.GetEntityID());
+  let pools = GameInstance.GetStatPoolsSystem(game);
+  let availableRAM = pools.GetStatPoolValue(playerID, gamedataStatPoolType.Memory, false);
+  let cost = 6.0;
+  if availableRAM < cost {
+    LogBlackwallContagion("insufficient RAM for " + ToString(evt.actionID) + " (" + FloatToString(availableRAM) + " available)");
+    return false;
   };
 
-  let action = new AIQuickHackAction();
+  // The targeting API searches around V. Limit the final selection to the sphere around the last victim.
+  let radius = BlackwallContagionRadius();
+  let targets = this.GetNPCsAroundObject(Vector4.Distance(this.GetWorldPosition(), evt.position) + radius);
+  let nearestDistance = radius;
+  let target: ref<NPCPuppet>;
+  for candidate in targets {
+    let distance = Vector4.Distance(evt.position, candidate.GetWorldPosition());
+    if distance <= nearestDistance && IsValidContagionTarget(candidate, this, record) {
+      nearestDistance = distance;
+      target = candidate;
+    };
+  };
+
+  if !IsDefined(target) {
+    LogBlackwallContagion("no eligible target within " + FloatToString(radius) + " m");
+    return false;
+  };
+
+  let action = new PuppetAction();
   action.RegisterAsRequester(target.GetEntityID());
-  action.SetExecutor(player);
-  action.SetObjectActionID(record.GetID());
+  action.SetExecutor(this);
+  action.SetObjectActionID(evt.actionID);
   action.SetUp(target.GetPuppetPS());
-  action.SetProxyExecutor(player.TryGetControlledProxy());
-  if !action.IsPossible(target) {
-    return true;
-  };
+  action.SetDisableSpread(true);
 
-  this.m_songOfDistressContagionHandled = true;
-  if !action.PayCost(false) {
-    return false;
-  };
-
-  if firstJump {
-    player.m_songOfDistressContagionPendingUntil = EngineTime.ToFloat(GameInstance.GetSimTime(player.GetGame())) + 0.25;
-    StatusEffectHelper.ApplyStatusEffect(player, t"SongOfDistress.BlackwallContagionCooldown", player.GetEntityID());
-  };
-
-  // The jump has already paid strictly in RAM. Let the normal upload run without a second charge.
+  pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Memory, -cost, this, false, false);
+  action.RecordSongOfDistressGatewayRAMSpent(cost);
   action.SetCanSkipPayCost(true);
-  action.ProcessRPGAction(player.GetGame());
-  return false;
+  if firstJump {
+    this.m_songOfDistressContagionPendingUntil = EngineTime.ToFloat(GameInstance.GetSimTime(game)) + 0.25;
+    StatusEffectHelper.ApplyStatusEffect(this, t"SongOfDistress.BlackwallContagionCooldown", this.GetEntityID());
+  };
+
+  LogBlackwallContagion(ToString(evt.actionID) + " -> " + EntityID.ToDebugString(target.GetEntityID())
+    + " (" + FloatToString(nearestDistance) + " m, " + FloatToString(cost) + " RAM)");
+  action.ProcessRPGAction(game, target.GetGameplayRoleComponent());
+  return true;
 }

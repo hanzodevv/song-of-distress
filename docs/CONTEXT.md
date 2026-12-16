@@ -4,6 +4,8 @@ The mod targets Cyberpunk 2077 2.31 on PC with Phantom Liberty. Its item record 
 
 ## Current build
 
+- Blackwall Contagion searches for the nearest eligible enemy within 35 m of the last victim. A jump costs 6 RAM and a fatal jump refunds 5 RAM. The chain is capped at five jumps and has a 120-second cooldown. Codeware logs report Gateway completions, confirmed kills, and jump outcomes when Codeware is installed.
+
 - The deck provides 18 base RAM before bonuses. `d0312e4` removes the redundant Second Heart readiness check after the game has entered the resurrection state. Dead Man’s Switch still requires in-game verification.
 - `f180806` fixes the packed resource paths and restores the 1080p icon texture. The archive includes both `en-us` and `ru-ru` descriptions, the atlas, and both icon textures under `song_of_distress/`. ArchiveXL resolves the localized item description through `SongOfDistress_Description`.
 

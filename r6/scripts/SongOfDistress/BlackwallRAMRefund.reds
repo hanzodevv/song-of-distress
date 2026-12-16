@@ -10,6 +10,11 @@ public class BlackwallGatewayCast extends IScriptable {
 @addField(BaseScriptableAction)
 private let m_songOfDistressRAMSpent: Float;
 
+@addMethod(BaseScriptableAction)
+public final func RecordSongOfDistressGatewayRAMSpent(amount: Float) -> Void {
+  this.m_songOfDistressRAMSpent += amount;
+}
+
 @addField(NPCPuppet)
 public let m_songOfDistressPendingGateway: ref<BlackwallGatewayCast>;
 
@@ -58,7 +63,7 @@ public func PayCost(opt checkForOverclockedState: Bool) -> Bool {
   let availableRAM = pools.GetStatPoolValue(ownerID, gamedataStatPoolType.Memory, false);
   let paid = wrappedMethod(checkForOverclockedState);
   if paid {
-    this.m_songOfDistressRAMSpent += MaxF(0.0, MinF(availableRAM, Cast<Float>(this.paymentQuantity)));
+    this.RecordSongOfDistressGatewayRAMSpent(MaxF(0.0, MinF(availableRAM, Cast<Float>(this.paymentQuantity))));
   };
   return paid;
 }
@@ -81,6 +86,7 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
         target.m_songOfDistressPendingGateway = cast;
         // The vanilla status effects can dispatch the attack after CompleteAction returns.
         target.m_songOfDistressGatewayExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance)) + 5.0;
+        LogBlackwallContagion("completed " + ToString(actionID) + " on " + EntityID.ToDebugString(target.GetEntityID()));
       };
     };
   };
@@ -166,6 +172,8 @@ protected cb func OnDeath(evt: ref<gameDeathEvent>) -> Bool {
         Cast<StatsObjectID>(player.GetEntityID()), gamedataStatPoolType.Memory, Cast<Float>(cast.refund), player, false, false
       );
     };
+    LogBlackwallContagion("confirmed Gateway kill on " + EntityID.ToDebugString(this.GetEntityID())
+      + " (" + IntToString(cast.refund) + " RAM refunded)");
     QueueBlackwallContagion(player, this, cast.actionID);
   };
   return wrappedMethod(evt);
