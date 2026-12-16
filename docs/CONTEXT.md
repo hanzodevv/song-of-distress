@@ -19,5 +19,5 @@ The mod targets Cyberpunk 2077 2.31 on PC with Phantom Liberty. Its item record 
 - Viktor Vektor sells the deck via his normal cyberware stock using the inherited vendor pricing. The vendor script also populates already visited shops. Verify appearance, price, and purchase in game.
 - The user confirmed the original 2× RAM bonus from qualifying implants in game.
 - The OS absorption experiment was withdrawn after repeated save-load crashes. The previously failing autosave loaded with the absorption hooks and active deck override disabled.
-- Gameplay checks still open include the updated tooltip and icon. Dead Man’s Switch still needs a recorded in-game check of the Second Heart → Kerenzikov → Gateway sequence, the 75 m radius, and the 150 s cooldown.
+- Gameplay checks still open include the updated tooltip and icon. Dead Man’s Switch still needs a recorded in-game check of the Second Heart → Kerenzikov → Gateway sequence, the 100 m radius, and the 150 s cooldown.
 - The separate bonus to cyberware capacity listed in the specifications is a planned balance change. The current build has no custom capacity bonus for Song of Distress.

@@ -27,7 +27,7 @@
 | Favqulodda "Sinaps yonishi" | Mos hujumchining zarbasi V ning HPsini kamida `25%` dan `25%` dan pastga tushirsa | Hujumchiga "Sinaps yonishi" darhol avtomatik qo'llanadi | `55 s` |
 | `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | Gateway har bir dushmanni o‘ldirgach, oxirgi qurbon atrofidagi `35 m` radiusda eng yaqin mos dushmanga sakraydi. Har bir sakrash `6 RAM` turadi | `120 s` |
 | Favqulodda "So'kilish" | V ning aniqlanishi 50% dan oshsa | Aynan `1` ta aniqlayotgan dushmanga avto-o'tkazish "So'kilish" | `125 s` |
-| `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (va uning odatiy TK) → V ga hujum qilayotgan dushmanlarga `75 m` radiusda bepul `Blackwall Gateway` to'lqini | `150 s` |
+| `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (va uning odatiy TK) → V ga hujum qilayotgan dushmanlarga `100 m` radiusda bepul `Blackwall Gateway` to'lqini | `150 s` |
 
 ## `Dead Man's Switch` uchun qat'iy shartlar
 
@@ -35,7 +35,7 @@
 2. "Ikkinchi yurak", Kerenzikov va o'zi passivi TK da bo'lmasligi kerak.
 3. Juftlikdagi implantlardan biri yetishmasa, passiv to'liq o'chiriladi.
 4. `150 s` TK zanjir boshlanishida, `Blackwall Gateway` to'lqinidan oldin yechib olinadi.
-5. Nishonlar faqat V ga qarshi jang qilayotgan dushman NPC lar, `75 m` radiusida (fuqarolar va tasodifiy piyodalarsiz).
+5. Nishonlar faqat V ga qarshi jang qilayotgan dushman NPC lar, `100 m` radiusida (fuqarolar va tasodifiy piyodalarsiz).
 
 ## Kod uchun chegaraviy holatlar
 

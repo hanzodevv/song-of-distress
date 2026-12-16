@@ -27,7 +27,7 @@
 | Emergency "Synapse Burnout" | An eligible attacker drops V's HP from at least `25%` to below `25%` | Instant auto-cast of "Synapse Burnout" on the attacker | `55 s` |
 | `Blackwall Contagion` | Kill via `Blackwall Gateway` | After each Gateway kill, jumps to the nearest eligible enemy within `35 m` of the last victim for `6 RAM` | `120 s` |
 | Emergency "Memory Wipe" | V's detection exceeds 50% | Auto-casts "Memory Wipe" on exactly `1` detecting enemy | `125 s` |
-| `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (and its normal cooldown) → free `Blackwall Gateway` wave across `75 m` hitting enemies attacking V | `150 s` |
+| `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (and its normal cooldown) → free `Blackwall Gateway` wave across `100 m` hitting enemies attacking V | `150 s` |
 
 ## Hard Requirements for `Dead Man's Switch`
 
@@ -35,7 +35,7 @@
 2. "Second Heart", Kerenzikov, and the passive itself are not on cooldown.
 3. Missing either implant of the pair completely disables the passive.
 4. The `150 s` cooldown is consumed at the start of the chain, before the `Blackwall Gateway` wave.
-5. Targets are only hostile NPCs fighting V within a `75 m` radius (no civilians or random passersby).
+5. Targets are only hostile NPCs fighting V within a `100 m` radius (no civilians or random passersby).
 
 ## Edge Cases for the Code
 

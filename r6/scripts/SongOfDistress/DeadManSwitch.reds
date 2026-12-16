@@ -122,13 +122,15 @@ protected cb func OnSongOfDistressDeadManSwitch(evt: ref<DeadManSwitchEvent>) ->
     return false;
   };
 
+  let radius = 100.0;
+  let origin = this.GetWorldPosition();
   let query: TargetSearchQuery;
   let parts: array<TS_TargetPartInfo>;
   query.testedSet = TargetingSet.Complete;
   query.searchFilter = TSF_EnemyNPC();
   query.includeSecondaryTargets = false;
   query.ignoreInstigator = true;
-  query.maxDistance = 75.0;
+  query.maxDistance = radius;
   query.filterObjectByDistance = true;
   GameInstance.GetTargetingSystem(this.GetGame()).GetTargetParts(this, query, parts);
 
@@ -139,7 +141,7 @@ protected cb func OnSongOfDistressDeadManSwitch(evt: ref<DeadManSwitchEvent>) ->
     if IsDefined(component) {
       let target = component.GetEntity() as NPCPuppet;
       if IsDefined(target) && !ArrayContains(targets, target)
-        && Vector4.Distance(this.GetWorldPosition(), target.GetWorldPosition()) <= 75.0 {
+        && Vector4.Distance(origin, target.GetWorldPosition()) <= radius {
         ArrayPush(targets, target);
       };
     };
