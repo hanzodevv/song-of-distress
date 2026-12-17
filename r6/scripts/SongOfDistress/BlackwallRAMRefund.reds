@@ -5,6 +5,7 @@ public class BlackwallGatewayCast extends IScriptable {
   public let player: wref<PlayerPuppet>;
   public let target: wref<NPCPuppet>;
   public let refund: Int32;
+  public let contagionJumpNumber: Int32;
 }
 
 @addField(BaseScriptableAction)
@@ -83,6 +84,7 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
         cast.player = player;
         cast.target = target;
         cast.refund = FloorF(spentRAM * 9.0 / 10.0);
+        cast.contagionJumpNumber = this.m_songOfDistressContagionJumpNumber;
         target.m_songOfDistressPendingGateway = cast;
         // The vanilla status effects can dispatch the attack after CompleteAction returns.
         target.m_songOfDistressGatewayExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance)) + 5.0;
@@ -174,7 +176,7 @@ protected cb func OnDeath(evt: ref<gameDeathEvent>) -> Bool {
     };
     LogBlackwallContagion("confirmed Gateway kill on " + EntityID.ToDebugString(this.GetEntityID())
       + " (" + IntToString(cast.refund) + " RAM refunded)");
-    QueueBlackwallContagion(player, this, cast.actionID);
+    QueueBlackwallContagion(cast, this);
   };
   return wrappedMethod(evt);
 }

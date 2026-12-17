@@ -3,7 +3,11 @@ module SongOfDistress
 public class BlackwallContagionJump extends Event {
   public let position: Vector4;
   public let actionID: TweakDBID;
+  public let number: Int32;
 }
+
+@addField(BaseScriptableAction)
+public let m_songOfDistressContagionJumpNumber: Int32;
 
 @addField(PlayerPuppet)
 public let m_songOfDistressContagionPendingUntil: Float;
@@ -45,8 +49,9 @@ public func LogBlackwallContagion(message: String) -> Void {
 @if(!ModuleExists("Codeware"))
 public func LogBlackwallContagion(message: String) -> Void {}
 
-public func QueueBlackwallContagion(player: wref<PlayerPuppet>, victim: wref<NPCPuppet>, completedActionID: TweakDBID) -> Void {
-  let nextActionID = NextBlackwallContagionJump(completedActionID);
+public func QueueBlackwallContagion(cast: ref<BlackwallGatewayCast>, victim: wref<NPCPuppet>) -> Void {
+  let nextActionID = NextBlackwallContagionJump(cast.actionID);
+  let player = cast.player;
   if !TDBID.IsValid(nextActionID) || !HasSongOfDistressEquipped(player) {
     return;
   };
@@ -54,6 +59,7 @@ public func QueueBlackwallContagion(player: wref<PlayerPuppet>, victim: wref<NPC
   let jump = new BlackwallContagionJump();
   jump.position = victim.GetWorldPosition();
   jump.actionID = nextActionID;
+  jump.number = cast.contagionJumpNumber + 1;
   // Give the stat pool time to apply the refund before checking available RAM.
   GameInstance.GetDelaySystem(player.GetGame()).DelayEvent(player, jump, 0.10, false);
 }
@@ -171,6 +177,7 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   action.SetObjectActionID(evt.actionID);
   action.SetUp(target.GetPuppetPS());
   action.SetDisableSpread(true);
+  action.m_songOfDistressContagionJumpNumber = evt.number;
 
   pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Memory, -cost, this, false, false);
   action.RecordSongOfDistressGatewayRAMSpent(cost);
@@ -180,7 +187,7 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
     StatusEffectHelper.ApplyStatusEffect(this, t"SongOfDistress.BlackwallContagionCooldown", this.GetEntityID());
   };
 
-  LogBlackwallContagion(ToString(evt.actionID) + " -> " + EntityID.ToDebugString(target.GetEntityID())
+  LogBlackwallContagion("jump " + IntToString(evt.number) + " -> " + EntityID.ToDebugString(target.GetEntityID())
     + " (" + FloatToString(nearestDistance) + " m, " + FloatToString(cost) + " RAM)");
   action.ProcessRPGAction(game, target.GetGameplayRoleComponent());
   return true;

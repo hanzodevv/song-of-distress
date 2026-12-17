@@ -21,11 +21,11 @@
 
 | Mechanism | Trigger Condition | Effect | CD |
 | --- | --- | --- | --- |
-| Low RAM | Current RAM below 5 | Script send speed `+270%` | None (threshold-based) |
+| Low RAM | Current RAM below `25%` of maximum | Script send speed `+270%` | None (threshold-based) |
 | Blackwall RAM Return | Enemy killed by `Blackwall Gateway` | Returns `90%` of the RAM spent on the cast | None |
 | Double Script | Casting a regular script (not `Blackwall Gateway`) | `25%` chance to send a random installed script (except `Blackwall Gateway`); the proc does not trigger another proc | `45 s` |
 | Emergency "Synapse Burnout" | An eligible attacker drops V's HP from at least `25%` to below `25%` | Instant auto-cast of "Synapse Burnout" on the attacker | `55 s` |
-| `Blackwall Contagion` | Kill via `Blackwall Gateway` | After each Gateway kill, jumps to the nearest eligible enemy within `35 m` of the last victim for `6 RAM` | `120 s` |
+| `Blackwall Contagion` | Kill via `Blackwall Gateway` | After each Gateway kill, jumps to the nearest eligible enemy within `35 m` of the last victim for `6 RAM`. Each completed jump multiplies the next upload’s speed by `1.25`, stacking within the chain and with the low-RAM bonus. | `120 s` |
 | Emergency "Memory Wipe" | V's detection exceeds 50% | Auto-casts "Memory Wipe" on exactly `1` detecting enemy | `125 s` |
 | `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (and its normal cooldown) → free `Blackwall Gateway` wave across `100 m` hitting enemies attacking V | `150 s` |
 
