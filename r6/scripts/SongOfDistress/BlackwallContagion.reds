@@ -38,7 +38,7 @@ private func IsContagionCoolingDown(player: wref<PlayerPuppet>) -> Bool {
 }
 
 private func BlackwallContagionRadius() -> Float {
-  return 35.0;
+  return 100.0;
 }
 
 @if(ModuleExists("Codeware"))
@@ -149,7 +149,7 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   let availableRAM = pools.GetStatPoolValue(playerID, gamedataStatPoolType.Memory, false);
   let cost = 6.0;
   if availableRAM < cost {
-    LogBlackwallContagion("insufficient RAM for " + ToString(evt.actionID) + " (" + FloatToString(availableRAM) + " available)");
+    LogBlackwallContagion("insufficient RAM for " + TDBID.ToStringDEBUG(evt.actionID) + " (" + FloatToString(availableRAM) + " available)");
     return false;
   };
 

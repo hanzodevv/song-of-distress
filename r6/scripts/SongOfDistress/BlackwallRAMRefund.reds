@@ -88,7 +88,7 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
         target.m_songOfDistressPendingGateway = cast;
         // The vanilla status effects can dispatch the attack after CompleteAction returns.
         target.m_songOfDistressGatewayExpiresAt = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance)) + 5.0;
-        LogBlackwallContagion("completed " + ToString(actionID) + " on " + EntityID.ToDebugString(target.GetEntityID()));
+        LogBlackwallContagion("completed " + TDBID.ToStringDEBUG(actionID) + " on " + EntityID.ToDebugString(target.GetEntityID()));
       };
     };
   };

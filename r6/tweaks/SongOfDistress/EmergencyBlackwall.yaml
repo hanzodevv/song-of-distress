@@ -1,6 +1,6 @@
-SongOfDistress.DoubleScriptCooldown:
+SongOfDistress.EmergencyBlackwallCooldown:
   $type: gamedataStatusEffect_Record
-  duration: SongOfDistress.DoubleScriptCooldownDuration
+  duration: SongOfDistress.EmergencyBlackwallCooldownDuration
   maxStacks: RTDB.StatusEffect_inline0
   statusEffectType: BaseStatusEffectTypes.Misc
   dynamicDuration: false
@@ -9,11 +9,11 @@ SongOfDistress.DoubleScriptCooldown:
   removeAllStacksWhenDurationEnds: true
   savable: true
 
-SongOfDistress.DoubleScriptCooldownDuration:
+SongOfDistress.EmergencyBlackwallCooldownDuration:
   $type: gamedataStatModifierGroup_Record
   statModsLimit: -1
   statModifiers:
     - $type: gamedataConstantStatModifier_Record
       modifierType: Additive
       statType: BaseStats.MaxDuration
-      value: 45.0
+      value: 55.0

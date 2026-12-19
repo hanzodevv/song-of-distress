@@ -10,8 +10,8 @@
 
 | Parameter | Value | Note |
 | --- | --- | --- |
-| Overclock | Yes | Inherited from the core |
-| Base RAM | 18 | Excludes implants and perks |
+| Overclock | Yes | Inherited from the core; `+300%` upload speed, Low RAM bonus disabled while active |
+| Base RAM | 20 | Excludes implants and perks |
 | Script slots | 10 | Excludes the built-in script |
 | Built-in script | `Blackwall Gateway` | Blackwall AI |
 | RAM scaling from implants | `×2` | Doubles qualifying permanent RAM bonuses from non-OS implants |
@@ -21,21 +21,21 @@
 
 | Mechanism | Trigger Condition | Effect | CD |
 | --- | --- | --- | --- |
-| Low RAM | Current RAM below `25%` of maximum | Script send speed `+270%` | None (threshold-based) |
+| Low RAM | Current RAM below `25%` of maximum | Script send speed `+270%` (does not apply during Overclock) | None (threshold-based) |
 | Blackwall RAM Return | Enemy killed by `Blackwall Gateway` | Returns `90%` of the RAM spent on the cast | None |
-| Double Script | Casting a regular script (not `Blackwall Gateway`) | `25%` chance to send a random installed script (except `Blackwall Gateway`); the proc does not trigger another proc | `45 s` |
-| Emergency "Synapse Burnout" | An eligible attacker drops V's HP from at least `25%` to below `25%` | Instant auto-cast of "Synapse Burnout" on the attacker | `55 s` |
-| `Blackwall Contagion` | Kill via `Blackwall Gateway` | After each Gateway kill, jumps to the nearest eligible enemy within `35 m` of the last victim for `6 RAM`. Each completed jump multiplies the next upload’s speed by `1.25`, stacking within the chain and with the low-RAM bonus. | `120 s` |
-| Emergency "Memory Wipe" | V's detection exceeds 50% | Auto-casts "Memory Wipe" on exactly `1` detecting enemy | `125 s` |
-| `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (and its normal cooldown) → free `Blackwall Gateway` wave across `100 m` hitting enemies attacking V | `150 s` |
+| Double Script | Casting a regular script (not `Blackwall Gateway`) | `25%` chance to send a random installed script (except `Blackwall Gateway`); the proc does not trigger another proc | None |
+| Emergency Blackwall | An eligible attacker drops V's HP from at least `25%` to below `25%` | Instant free `Blackwall Gateway` on the attacker | `55 s` |
+| `Blackwall Contagion` | Kill via `Blackwall Gateway` | After each Gateway kill, jumps to the nearest eligible enemy within `100 m` of the last victim for `6 RAM`. Each completed jump multiplies the next upload’s speed by `1.25`, stacking within the chain and with the low-RAM bonus. | `120 s` |
+| Emergency "Memory Wipe" | V's detection exceeds 50% | Auto-casts "Memory Wipe" on exactly `1` detecting enemy | `35 s` |
+| `Dead Man's Switch` | V dies → revived by "Second Heart" | `0.4–0.6 s` delay → Kerenzikov effect (when installed and off cooldown) → free `Blackwall Gateway` wave across `150 m` hitting enemies attacking V | `150 s` |
 
 ## Hard Requirements for `Dead Man's Switch`
 
-1. "Second Heart" and Kerenzikov of any tier are installed.
-2. "Second Heart", Kerenzikov, and the passive itself are not on cooldown.
-3. Missing either implant of the pair completely disables the passive.
+1. "Second Heart" revives V (the resurrection state).
+2. The passive itself is not on cooldown.
+3. Kerenzikov is optional: if it is installed and off cooldown, it triggers as an additional effect; otherwise only the `Blackwall Gateway` wave fires.
 4. The `150 s` cooldown is consumed at the start of the chain, before the `Blackwall Gateway` wave.
-5. Targets are only hostile NPCs fighting V within a `100 m` radius (no civilians or random passersby).
+5. Targets are only hostile NPCs fighting V within a `150 m` radius (no civilians or random passersby).
 
 ## Edge Cases for the Code
 

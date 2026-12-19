@@ -13,24 +13,24 @@ Song of Distress is an iconic cyberdeck mod for **Cyberpunk 2077: Phantom Libert
 | Feature | Value |
 | --- | --- |
 | Cyberdeck tier | 5++ |
-| Base RAM | 18 |
+| Base RAM | 20 |
 | Quickhack slots | 10 free slots plus the built-in `Blackwall Gateway` |
-| Overclock | Requires the standard Overclock perk |
+| Overclock | Requires the standard Overclock perk. +300% quickhack upload speed; the Low RAM bonus is disabled while Overclock is active |
 | Cyberware RAM | Doubles permanent positive bonuses to maximum RAM from equipped implants |
-| Low RAM | +270% quickhack upload speed when an upload starts below 25% of maximum RAM |
+| Low RAM | +270% quickhack upload speed when an upload starts below 25% of maximum RAM (does not apply during Overclock) |
 | Blackwall Gateway | A fatal hit refunds 90% of the RAM spent on that upload, rounded down |
-| Double Script | 25% chance after a manually uploaded quickhack to apply a random compatible script installed in the deck to the same target. The extra script is free. Cooldown is 45 seconds. |
-| Blackwall Contagion | After each Gateway kill, jumps to the nearest eligible enemy within 35 m of the last victim. Each jump costs 6 RAM. Each completed jump multiplies the next upload’s speed by 1.25, stacking within the chain and with the low-RAM bonus. The 120-second cooldown starts on the first paid jump. |
-| Emergency Synapse Burnout | An enemy hit that takes V from at least 25% health to below 25% instantly applies Tier 5 Synapse Burnout to the attacker for free. Cooldown is 55 seconds. |
-| Emergency Memory Wipe | When an eligible enemy's detection rises above 50%, instantly applies Tier 4 Memory Wipe to that enemy for free. Cooldown is 125 seconds and starts on a successful cast. |
-| Dead Man's Switch | After Second Heart revives V, triggers Kerenzikov and its normal cooldown, then sends a free Blackwall Gateway wave at hostile enemies fighting V within 100 m. Cooldown is 150 seconds and starts when the chain begins. |
+| Double Script | 25% chance after a manually uploaded quickhack to apply a random compatible script installed in the deck to the same target. The extra script is free. No cooldown. |
+| Blackwall Contagion | After each Gateway kill, jumps to the nearest eligible enemy within 100 m of the last victim. Each jump costs 6 RAM. Each completed jump multiplies the next upload’s speed by 1.25, stacking within the chain and with the low-RAM bonus. The 120-second cooldown starts on the first paid jump. |
+| Emergency Blackwall | An enemy hit that takes V from at least 25% health to below 25% instantly applies Blackwall Gateway to the attacker for free. Cooldown is 55 seconds. |
+| Emergency Memory Wipe | When an eligible enemy's detection rises above 50%, instantly applies Tier 4 Memory Wipe to that enemy for free. Cooldown is 35 seconds and starts on a successful cast. |
+| Dead Man's Switch | After Second Heart revives V, triggers Kerenzikov if it is installed and off cooldown, then sends a free Blackwall Gateway wave at hostile enemies fighting V within 150 m. The wave always fires. Cooldown is 150 seconds and starts when the chain begins. |
 | Presentation | Custom inventory icon and the subtitle label `Nythera «Song of Distress»` |
 
-The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 18 RAM, perks, penalties, and temporary effects follow normal game rules.
+The RAM bonus applies while the deck is equipped. For example, a Tier 5++ Ex-Disk grants **+12 RAM** instead of **+6**. The deck's own 20 RAM, perks, penalties, and temporary effects follow normal game rules.
 
 Each paid Blackwall Gateway jump uses its own RAM cost for the refund. Overclock health costs are excluded. Contagion stops if there is no eligible target or the next jump costs more RAM than is available, even during Overclock.
 
-Blackwall Gateway is excluded from Double Script. An extra script cannot trigger Double Script again. The cooldown starts when the extra script is applied and carries over when you save and reload.
+Blackwall Gateway is excluded from Double Script. An extra script is not marked as manually uploaded and cannot trigger Double Script again.
 
 ## Installation
 

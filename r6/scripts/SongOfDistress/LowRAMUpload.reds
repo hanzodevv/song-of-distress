@@ -20,8 +20,12 @@ public func GetActivationTime() -> Float {
     return duration;
   };
 
-  if HasLowRAMUploadBoost(player) {
-    duration /= 3.7;
+  if QuickHackableHelper.IsOverclockedStateActive(player) {
+    duration /= 4.0;
+  } else {
+    if HasLowRAMUploadBoost(player) {
+      duration /= 3.7;
+    };
   };
 
   let priorJumps = this.m_songOfDistressContagionJumpNumber - 1;

@@ -27,7 +27,7 @@
               "$type": "localizationPersistenceOnScreenEntry",
               "primaryKey": "0",
               "secondaryKey": "SongOfDistress_Description",
-              "femaleVariant": "Nythera firmware · 18 base RAM · 10 quickhack slots (plus built-in Gateway).\nCyberware RAM bonuses ×2; upload speed +270% below 25% RAM. Gateway kills refund 90% of the RAM spent.\nDouble Script: 25% chance · 45 s cooldown. Blackwall Contagion: unlimited jumps · 35 m · 6 RAM per jump · ×1.25 upload speed for the next jump, stacks per jump · 120 s cooldown.\nSynapse Burnout: triggers below 25% HP · 55 s cooldown. Memory Wipe: detection above 50% · 125 s cooldown.\nDead Man’s Switch: Second Heart triggers Kerenzikov, then a Gateway wave against attackers within 100 m · 150 s cooldown.",
+              "femaleVariant": "Nythera firmware · 20 base RAM · 10 quickhack slots (plus built-in Gateway).\nCyberware RAM bonuses ×2; Overclock: +300% upload speed (Low RAM bonus disabled). Upload speed +270% below 25% RAM. Gateway kills refund 90% of the RAM spent.\nDouble Script: 25% chance, no cooldown. Blackwall Contagion: unlimited jumps · 100 m · 6 RAM per jump · ×1.25 upload speed for the next jump, stacks per jump · 120 s cooldown.\nEmergency Blackwall: triggers below 25% HP · 55 s cooldown. Memory Wipe: detection above 50% · 35 s cooldown.\nDead Man’s Switch: Second Heart triggers Kerenzikov when available, then a Gateway wave against attackers within 150 m · 150 s cooldown.",
               "maleVariant": ""
             }
           ]

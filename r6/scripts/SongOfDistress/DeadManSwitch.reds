@@ -10,12 +10,7 @@ private func IsDeadManSwitchReady(player: wref<PlayerPuppet>) -> Bool {
     return false;
   };
 
-  let stats = GameInstance.GetStatsSystem(player.GetGame());
-  let playerID = Cast<StatsObjectID>(player.GetEntityID());
-  return stats.GetStatValue(playerID, gamedataStatType.HasKerenzikov) > 0.0
-    && !StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovCooldown")
-    && !StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovPlayerBuff")
-    && !StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.DeadManSwitchCooldown");
+  return !StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.DeadManSwitchCooldown");
 }
 
 @wrapMethod(ResurrectEvents)
@@ -47,6 +42,11 @@ private func ActivateDeadManSwitchKerenzikov(player: wref<PlayerPuppet>) -> Bool
   let game = player.GetGame();
   let stats = GameInstance.GetStatsSystem(game);
   let playerID = Cast<StatsObjectID>(player.GetEntityID());
+  if stats.GetStatValue(playerID, gamedataStatType.HasKerenzikov) <= 0.0
+    || StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovCooldown")
+    || StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.KerenzikovPlayerBuff") {
+    return false;
+  };
   let duration = stats.GetStatValue(playerID, gamedataStatType.TimeDilationKerenzikovDuration);
   let worldScale = stats.GetStatValue(playerID, gamedataStatType.TimeDilationKerenzikovTimeScale);
   let playerScale = stats.GetStatValue(playerID, gamedataStatType.TimeDilationKerenzikovPlayerTimeScale);
@@ -122,7 +122,7 @@ protected cb func OnSongOfDistressDeadManSwitch(evt: ref<DeadManSwitchEvent>) ->
     return false;
   };
 
-  let radius = 100.0;
+  let radius = 150.0;
   let origin = this.GetWorldPosition();
   let query: TargetSearchQuery;
   let parts: array<TS_TargetPartInfo>;

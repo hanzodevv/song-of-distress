@@ -3,8 +3,13 @@ module SongOfDistress
 @addField(BaseScriptableAction)
 public let m_songOfDistressManualQuickhack: Bool;
 
-@addField(PlayerPuppet)
-public let m_songOfDistressDoubleScriptPendingUntil: Float;
+@if(ModuleExists("Codeware"))
+private func LogDoubleScript(message: String) -> Void {
+  ModLog(n"SongOfDistress", "Double Script: " + message);
+}
+
+@if(!ModuleExists("Codeware"))
+private func LogDoubleScript(message: String) -> Void {}
 
 private func IsGatewayQuickhack(record: wref<ObjectAction_Record>) -> Bool {
   let gateway = TweakDBInterface.GetObjectActionRecord(t"QuickHack.BlackWallHack");
@@ -117,11 +122,13 @@ public func CanApplyInstantQuickhack(action: ref<ScriptableDeviceAction>, player
 private func SelectDoubleScript(player: wref<PlayerPuppet>, deck: ItemID, target: wref<GameObject>) -> ref<ScriptableDeviceAction> {
   if !IsDefined(target) || !target.IsQuickHackAble()
     || StatusEffectSystem.ObjectHasStatusEffect(player, t"BaseStatusEffect.SmasherICE_DisableCyberdeck") {
+    LogDoubleScript("no target or cyberdeck disabled");
     return null;
   };
 
   let installed = GetInstalledQuickhacks(player, deck);
   if ArraySize(installed) == 0 {
+    LogDoubleScript("no quickhacks installed in deck");
     return null;
   };
 
@@ -154,10 +161,16 @@ private func SelectDoubleScript(player: wref<PlayerPuppet>, deck: ItemID, target
   };
 
   let count = ArraySize(candidates);
+  LogDoubleScript("installed=" + IntToString(ArraySize(installed)) + ", targetActions=" + IntToString(ArraySize(actions))
+    + ", candidates=" + IntToString(count));
   if count == 0 {
+    LogDoubleScript("no eligible script for target");
     return null;
   };
-  return candidates[RandRange(0, count)];
+  let selected = candidates[RandRange(0, count)];
+  let selectedRecord = selected.GetObjectActionRecord();
+  LogDoubleScript("selected " + TDBID.ToStringDEBUG(selectedRecord.GetID()) + " (" + NameToString(selectedRecord.ActionName()) + ")");
+  return selected;
 }
 
 @wrapMethod(QuickhacksListGameController)
@@ -199,9 +212,10 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
     return;
   };
 
-  let now = EngineTime.ToFloat(GameInstance.GetSimTime(gameInstance));
-  if player.m_songOfDistressDoubleScriptPendingUntil > now
-    || StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.DoubleScriptCooldown") || RandF() >= 0.25 {
+  let roll = RandF();
+  LogDoubleScript("manual " + TDBID.ToStringDEBUG(record.GetID()) + " roll=" + FloatToString(roll) + " threshold=0.25");
+  if roll >= 0.25 {
+    LogDoubleScript("roll failed");
     return;
   };
 
@@ -211,9 +225,8 @@ public func CompleteAction(gameInstance: GameInstance) -> Void {
     return;
   };
 
-  // The status is saved with the player. The short guard covers casts in the same update.
-  player.m_songOfDistressDoubleScriptPendingUntil = now + 0.25;
-  StatusEffectHelper.ApplyStatusEffect(player, t"SongOfDistress.DoubleScriptCooldown", player.GetEntityID());
+  LogDoubleScript("proc applied to target " + (IsDefined(target) ? EntityID.ToDebugString(target.GetEntityID()) : "None"));
+  extra.m_songOfDistressManualQuickhack = false;
   extra.SetProxyExecutor(this.GetProxyExecutor());
   extra.StartAction(gameInstance);
   extra.CompleteAction(gameInstance);

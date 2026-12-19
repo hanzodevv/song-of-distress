@@ -1,24 +1,24 @@
 module SongOfDistress
 
-public struct EmergencySynapseHit {
+public struct EmergencyBlackwallHit {
   public let attacker: wref<NPCPuppet>;
   public let drainPercent: Float;
   public let minimumPercent: Float;
   public let expiresAt: Float;
 }
 
-public class EmergencySynapseBurnoutEvent extends Event {
+public class EmergencyBlackwallEvent extends Event {
   public let attacker: wref<NPCPuppet>;
 }
 
 @addField(PlayerPuppet)
-public let m_songOfDistressEmergencyHits: array<EmergencySynapseHit>;
+public let m_songOfDistressEmergencyHits: array<EmergencyBlackwallHit>;
 
 @addField(PlayerPuppet)
 public let m_songOfDistressEmergencyHitLock: RWLock;
 
 @addField(PlayerPuppet)
-private let m_songOfDistressEmergencySynapsePendingUntil: Float;
+private let m_songOfDistressEmergencyBlackwallPendingUntil: Float;
 
 private func DiscardExpiredEmergencyHits(player: wref<PlayerPuppet>, now: Float) -> Void {
   while ArraySize(player.m_songOfDistressEmergencyHits) > 0
@@ -27,7 +27,7 @@ private func DiscardExpiredEmergencyHits(player: wref<PlayerPuppet>, now: Float)
   };
 }
 
-private func RecordEmergencySynapseHit(player: wref<PlayerPuppet>, hitEvent: ref<gameHitEvent>, damage: Float) -> Void {
+private func RecordEmergencyBlackwallHit(player: wref<PlayerPuppet>, hitEvent: ref<gameHitEvent>, damage: Float) -> Void {
   let game = player.GetGame();
   let pools = GameInstance.GetStatPoolsSystem(game);
   let id = Cast<StatsObjectID>(player.GetEntityID());
@@ -49,7 +49,7 @@ private func RecordEmergencySynapseHit(player: wref<PlayerPuppet>, hitEvent: ref
     return;
   };
 
-  let hit: EmergencySynapseHit;
+  let hit: EmergencyBlackwallHit;
   hit.attacker = data.GetInstigator() as NPCPuppet;
   hit.drainPercent = drain;
   if !data.HasFlag(hitFlag.IgnoreStatPoolCustomLimit) {
@@ -64,7 +64,7 @@ private func RecordEmergencySynapseHit(player: wref<PlayerPuppet>, hitEvent: ref
   RWLock.Release(player.m_songOfDistressEmergencyHitLock);
 }
 
-private func TakeEmergencySynapseAttacker(player: wref<PlayerPuppet>, oldHealth: Float, newHealth: Float) -> wref<NPCPuppet> {
+private func TakeEmergencyBlackwallAttacker(player: wref<PlayerPuppet>, oldHealth: Float, newHealth: Float) -> wref<NPCPuppet> {
   let attacker: wref<NPCPuppet>;
   let index = 0;
   RWLock.Acquire(player.m_songOfDistressEmergencyHitLock);
@@ -88,7 +88,7 @@ public final static func DrainStatPool(hitEvent: ref<gameHitEvent>, statPoolType
   if Equals(statPoolType, gamedataStatPoolType.Health) && value > 0.0 {
     let player = hitEvent.target as PlayerPuppet;
     if HasSongOfDistressEquipped(player) {
-      RecordEmergencySynapseHit(player, hitEvent, value);
+      RecordEmergencyBlackwallHit(player, hitEvent, value);
     };
   };
   wrappedMethod(hitEvent, statPoolType, value);
@@ -103,20 +103,57 @@ public func OnStatPoolValueChanged(oldValue: Float, newValue: Float, percToPoint
   };
 
   // Consume each confirmed damage request, including hits that do not cross the threshold.
-  let attacker = TakeEmergencySynapseAttacker(player, oldValue, newValue);
+  let attacker = TakeEmergencyBlackwallAttacker(player, oldValue, newValue);
   if oldValue >= 25.0 && newValue < 25.0 && newValue > 0.0 && IsDefined(attacker) {
-    let evt = new EmergencySynapseBurnoutEvent();
+    let evt = new EmergencyBlackwallEvent();
     evt.attacker = attacker;
     player.QueueEvent(evt);
   };
 }
 
+private func GetEmergencyBlackwallRecord(target: wref<NPCPuppet>) -> wref<ObjectAction_Record> {
+  if !IsDefined(target) || !IsDefined(target.GetRecord()) {
+    return null;
+  };
+
+  let candidates: array<TweakDBID> = [
+    t"QuickHack.BlackWallHack",
+    t"QuickHack.BossBlackWallHack",
+    t"QuickHack.ChimeraBlackWallHack"
+  ];
+  let records: array<wref<ObjectAction_Record>>;
+  target.GetRecord().ObjectActions(records);
+  for candidateID in candidates {
+    let candidate = TweakDBInterface.GetObjectActionRecord(candidateID);
+    if !IsDefined(candidate) {
+      continue;
+    };
+    for record in records {
+      if IsDefined(record) && record.GetID() == candidateID {
+        return candidate;
+      };
+    };
+  };
+  for candidateID in candidates {
+    let candidate = TweakDBInterface.GetObjectActionRecord(candidateID);
+    if !IsDefined(candidate) {
+      continue;
+    };
+    for record in records {
+      if IsDefined(record) && record.ObjectActionUI() == candidate.ObjectActionUI() {
+        return candidate;
+      };
+    };
+  };
+  return null;
+}
+
 @addMethod(PlayerPuppet)
-protected cb func OnSongOfDistressEmergencySynapseBurnout(evt: ref<EmergencySynapseBurnoutEvent>) -> Bool {
+protected cb func OnSongOfDistressEmergencyBlackwall(evt: ref<EmergencyBlackwallEvent>) -> Bool {
   let now = EngineTime.ToFloat(GameInstance.GetSimTime(this.GetGame()));
   if !HasSongOfDistressEquipped(this) || !ScriptedPuppet.IsAlive(this)
-    || this.m_songOfDistressEmergencySynapsePendingUntil > now
-    || StatusEffectSystem.ObjectHasStatusEffect(this, t"SongOfDistress.EmergencySynapseCooldown")
+    || this.m_songOfDistressEmergencyBlackwallPendingUntil > now
+    || StatusEffectSystem.ObjectHasStatusEffect(this, t"SongOfDistress.EmergencyBlackwallCooldown")
     || StatusEffectSystem.ObjectHasStatusEffect(this, t"BaseStatusEffect.SmasherICE_DisableCyberdeck")
     || QuickhackModule.IsQuickhackBlockedByScene(this) {
     return false;
@@ -134,7 +171,7 @@ protected cb func OnSongOfDistressEmergencySynapseBurnout(evt: ref<EmergencySyna
     return false;
   };
 
-  let record = TweakDBInterface.GetObjectActionRecord(t"QuickHack.BrainMeltLvl4Hack");
+  let record = GetEmergencyBlackwallRecord(target);
   if !IsDefined(record) {
     return false;
   };
@@ -150,10 +187,11 @@ protected cb func OnSongOfDistressEmergencySynapseBurnout(evt: ref<EmergencySyna
   };
 
   // Guard against a second cast in the same update while the cooldown status is being applied.
-  this.m_songOfDistressEmergencySynapsePendingUntil = now + 0.25;
+  this.m_songOfDistressEmergencyBlackwallPendingUntil = now + 0.25;
   action.SetProxyExecutor(this.TryGetControlledProxy());
+  action.SetDisableSpread(true);
   action.StartAction(game);
   action.CompleteAction(game);
-  StatusEffectHelper.ApplyStatusEffect(this, t"SongOfDistress.EmergencySynapseCooldown", this.GetEntityID());
+  StatusEffectHelper.ApplyStatusEffect(this, t"SongOfDistress.EmergencyBlackwallCooldown", this.GetEntityID());
   return true;
 }

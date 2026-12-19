@@ -10,8 +10,8 @@
 
 | Parametr | Qiymati | Izoh |
 | --- | --- | --- |
-| Sozlash (Overclock) | Ha | Yadrodan meros qolgan |
-| Asosiy RAM | 18 | Implantlar va perks hisobga olinmaydi |
+| Sozlash (Overclock) | Ha | Yadrodan meros qolgan; yuklash tezligi `+300%`, faol bo‘lganda Past RAM bonusi o‘chiriladi |
+| Asosiy RAM | 20 | Implantlar va perks hisobga olinmaydi |
 | Skript uyalari | 10 | O'rnatilgan skript hisobga olinmaydi |
 | O'rnatilgan skript | `Blackwall Gateway` | Blackwall sun'iy intellekti |
 | Implantlardan RAM masshtabi | `×2` | OS slotidan tashqaridagi implantlarning mos doimiy RAM bonuslari ikki barobar oshiriladi |
@@ -21,21 +21,21 @@
 
 | Mexanika | Faollashtirish sharti | Ta'sir | TK |
 | --- | --- | --- | --- |
-| Past RAM | Joriy RAM maksimal qiymatning `25%` idan kam | Skript yuborish tezligi `+270%` | Yo'q (progam asosida) |
+| Past RAM | Joriy RAM maksimal qiymatning `25%` idan kam | Skript yuborish tezligi `+270%` (Overclock vaqtida ishlamaydi) | Yo'q (progam asosida) |
 | Blackwall RAM qaytarishi | `Blackwall Gateway` tomonidan o'ldirilgan dushman | Yuborishda sarflangan RAMning `90%` qaytariladi | Yo'q |
-| Ikki skript | Oddiy skriptni o'tkazish (`Blackwall Gateway` emas) | Tasodifiy o'rnatilgan skriptni yuborish `25%` ehtimoli (`Blackwall Gateway` dan bundan mustasna); proc takroriy proc chaqirmaydi | `45 s` |
-| Favqulodda "Sinaps yonishi" | Mos hujumchining zarbasi V ning HPsini kamida `25%` dan `25%` dan pastga tushirsa | Hujumchiga "Sinaps yonishi" darhol avtomatik qo'llanadi | `55 s` |
-| `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | Gateway har bir dushmanni o‘ldirgach, oxirgi qurbon atrofidagi `35 m` radiusda eng yaqin mos dushmanga sakraydi. Har bir sakrash `6 RAM` turadi. Har bir yakunlangan sakrash keyingi yuklash tezligini `1,25` baravar oshiradi. Bonus zanjir bo‘ylab to‘planadi va past RAM bonusi bilan birga ishlaydi. | `120 s` |
-| Favqulodda "So'kilish" | V ning aniqlanishi 50% dan oshsa | Aynan `1` ta aniqlayotgan dushmanga avto-o'tkazish "So'kilish" | `125 s` |
-| `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (va uning odatiy TK) → V ga hujum qilayotgan dushmanlarga `100 m` radiusda bepul `Blackwall Gateway` to'lqini | `150 s` |
+| Ikki skript | Oddiy skriptni o'tkazish (`Blackwall Gateway` emas) | Tasodifiy o'rnatilgan skriptni yuborish `25%` ehtimoli (`Blackwall Gateway` dan bundan mustasna); proc takroriy proc chaqirmaydi | Yo'q |
+| Favqulodda Blackwall | Mos hujumchining zarbasi V ning HPsini kamida `25%` dan pastga tushirsa | Hujumchiga bepul `Blackwall Gateway` darhol qo'llanadi | `55 s` |
+| `Blackwall Contagion` | `Blackwall Gateway` orqali o'ldirish | Gateway har bir dushmanni o‘ldirgach, oxirgi qurbon atrofidagi `100 m` radiusda eng yaqin mos dushmanga sakraydi. Har bir sakrash `6 RAM` turadi. Har bir yakunlangan sakrash keyingi yuklash tezligini `1,25` baravar oshiradi. Bonus zanjir bo‘ylab to‘planadi va past RAM bonusi bilan birga ishlaydi. | `120 s` |
+| Favqulodda "So'kilish" | V ning aniqlanishi 50% dan oshsa | Aynan `1` ta aniqlayotgan dushmanga avto-o'tkazish "So'kilish" | `35 s` |
+| `Dead Man's Switch` | V o'ladi → "Ikkinchi yurak" bilan tirilish | `0.4–0.6 s` kechikish → Kerenzikov ta'siri (agar o'rnatilgan va TK da bo'lmasa) → V ga hujum qilayotgan dushmanlarga `150 m` radiusda bepul `Blackwall Gateway` to'lqini | `150 s` |
 
 ## `Dead Man's Switch` uchun qat'iy shartlar
 
-1. "Ikkinchi yurak" va istalgan darajadagi Kerenzikov o'rnatilgan bo'lishi kerak.
-2. "Ikkinchi yurak", Kerenzikov va o'zi passivi TK da bo'lmasligi kerak.
-3. Juftlikdagi implantlardan biri yetishmasa, passiv to'liq o'chiriladi.
+1. "Ikkinchi yurak" V ni tiriltiradi (tirilish holati).
+2. Passivning o'zi TK da bo'lmasligi kerak.
+3. Kerenzikov ixtiyoriy: agar u o'rnatilgan va TK da bo'lmasa, qo'shimcha ta'sir sifatida ishga tushadi; aks holda faqat `Blackwall Gateway` to'lqini yuboriladi.
 4. `150 s` TK zanjir boshlanishida, `Blackwall Gateway` to'lqinidan oldin yechib olinadi.
-5. Nishonlar faqat V ga qarshi jang qilayotgan dushman NPC lar, `100 m` radiusida (fuqarolar va tasodifiy piyodalarsiz).
+5. Nishonlar faqat V ga qarshi jang qilayotgan dushman NPC lar, `150 m` radiusida (fuqarolar va tasodifiy piyodalarsiz).
 
 ## Kod uchun chegaraviy holatlar
 

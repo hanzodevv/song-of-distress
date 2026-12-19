@@ -23,4 +23,4 @@ SongOfDistress.EmergencyMemoryWipeCooldownDuration:
     - $type: gamedataConstantStatModifier_Record
       modifierType: Additive
       statType: BaseStats.MaxDuration
-      value: 125.0
+      value: 35.0
