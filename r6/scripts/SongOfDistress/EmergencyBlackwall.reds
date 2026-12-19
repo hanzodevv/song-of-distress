@@ -125,23 +125,21 @@ private func GetEmergencyBlackwallRecord(target: wref<NPCPuppet>) -> wref<Object
   target.GetRecord().ObjectActions(records);
   for candidateID in candidates {
     let candidate = TweakDBInterface.GetObjectActionRecord(candidateID);
-    if !IsDefined(candidate) {
-      continue;
-    };
-    for record in records {
-      if IsDefined(record) && record.GetID() == candidateID {
-        return candidate;
+    if IsDefined(candidate) {
+      for record in records {
+        if IsDefined(record) && record.GetID() == candidateID {
+          return candidate;
+        };
       };
     };
   };
   for candidateID in candidates {
     let candidate = TweakDBInterface.GetObjectActionRecord(candidateID);
-    if !IsDefined(candidate) {
-      continue;
-    };
-    for record in records {
-      if IsDefined(record) && record.ObjectActionUI() == candidate.ObjectActionUI() {
-        return candidate;
+    if IsDefined(candidate) {
+      for record in records {
+        if IsDefined(record) && record.ObjectActionUI() == candidate.ObjectActionUI() {
+          return candidate;
+        };
       };
     };
   };
