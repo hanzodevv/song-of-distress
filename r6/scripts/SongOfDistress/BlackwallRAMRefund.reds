@@ -38,6 +38,25 @@ public func IsBlackwallGatewayAction(actionID: TweakDBID) -> Bool {
   return TDBID.IsValid(NextBlackwallContagionJump(actionID));
 }
 
+private func IsBlackwallGatewayRootAction(actionID: TweakDBID) -> Bool {
+  return actionID == t"QuickHack.BlackWallHack"
+    || actionID == t"QuickHack.BossBlackWallHack"
+    || actionID == t"QuickHack.ChimeraBlackWallHack";
+}
+
+private func BlackwallGatewayFixedRAMCost() -> Int32 {
+  return 12;
+}
+
+@wrapMethod(BaseScriptableAction)
+public func GetCost() -> Int32 {
+  let player = this.GetExecutor() as PlayerPuppet;
+  if IsBlackwallGatewayRootAction(this.GetObjectActionID()) && HasSongOfDistressEquipped(player) {
+    return BlackwallGatewayFixedRAMCost();
+  };
+  return wrappedMethod();
+}
+
 @wrapMethod(BaseScriptableAction)
 public func PayCost(opt checkForOverclockedState: Bool) -> Bool {
   if !IsBlackwallGatewayAction(this.GetObjectActionID()) {

@@ -7,6 +7,17 @@ SongOfDistress.BlackwallContagionCooldown:
   isAffectedByTimeDilationNPC: false
   isAffectedByTimeDilationPlayer: false
   removeAllStacksWhenDurationEnds: true
+  savable: false
+
+SongOfDistress.BlackwallContagionEndCooldown:
+  $type: gamedataStatusEffect_Record
+  duration: SongOfDistress.BlackwallContagionCooldownDuration
+  maxStacks: RTDB.StatusEffect_inline0
+  statusEffectType: BaseStatusEffectTypes.Misc
+  dynamicDuration: false
+  isAffectedByTimeDilationNPC: false
+  isAffectedByTimeDilationPlayer: false
+  removeAllStacksWhenDurationEnds: true
   savable: true
 
 SongOfDistress.BlackwallContagionCooldownDuration:

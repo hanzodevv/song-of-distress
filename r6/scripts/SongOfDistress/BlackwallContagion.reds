@@ -10,7 +10,7 @@ public class BlackwallContagionJump extends Event {
 public let m_songOfDistressContagionJumpNumber: Int32;
 
 @addField(PlayerPuppet)
-public let m_songOfDistressContagionPendingUntil: Float;
+public let m_songOfDistressContagionActiveUntil: Float;
 
 public func NextBlackwallContagionJump(actionID: TweakDBID) -> TweakDBID {
   switch actionID {
@@ -32,13 +32,28 @@ public func NextBlackwallContagionJump(actionID: TweakDBID) -> TweakDBID {
   return TDBID.None();
 }
 
+private func IsContagionChainActive(player: wref<PlayerPuppet>) -> Bool {
+  return player.m_songOfDistressContagionActiveUntil > EngineTime.ToFloat(GameInstance.GetSimTime(player.GetGame()));
+}
+
 private func IsContagionCoolingDown(player: wref<PlayerPuppet>) -> Bool {
-  return player.m_songOfDistressContagionPendingUntil > EngineTime.ToFloat(GameInstance.GetSimTime(player.GetGame()))
-    || StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.BlackwallContagionCooldown");
+  return StatusEffectSystem.ObjectHasStatusEffect(player, t"SongOfDistress.BlackwallContagionEndCooldown");
+}
+
+private func FinishBlackwallContagion(player: wref<PlayerPuppet>, applyCooldown: Bool) -> Void {
+  player.m_songOfDistressContagionActiveUntil = 0.0;
+  if applyCooldown {
+    StatusEffectHelper.ApplyStatusEffect(player, t"SongOfDistress.BlackwallContagionEndCooldown", player.GetEntityID());
+    LogBlackwallContagion("chain ended; cooldown started");
+  };
 }
 
 private func BlackwallContagionRadius() -> Float {
   return 100.0;
+}
+
+private func BlackwallContagionChainTimeout() -> Float {
+  return 30.0;
 }
 
 @if(ModuleExists("Codeware"))
@@ -126,12 +141,19 @@ private func IsValidContagionTarget(target: wref<NPCPuppet>, player: wref<Player
 
 @addMethod(PlayerPuppet)
 protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagionJump>) -> Bool {
+  let firstJump = evt.actionID == t"QuickHack.BlackwallHackBounce2";
   if !HasSongOfDistressEquipped(this) || !ScriptedPuppet.IsAlive(this)
     || StatusEffectSystem.ObjectHasStatusEffect(this, t"BaseStatusEffect.SmasherICE_DisableCyberdeck") {
+    if !firstJump {
+      this.m_songOfDistressContagionActiveUntil = 0.0;
+    };
     return false;
   };
 
-  let firstJump = evt.actionID == t"QuickHack.BlackwallHackBounce2";
+  if firstJump && IsContagionChainActive(this) {
+    LogBlackwallContagion("first jump blocked by active chain");
+    return false;
+  };
   if firstJump && IsContagionCoolingDown(this) {
     LogBlackwallContagion("first jump blocked by cooldown");
     return false;
@@ -140,6 +162,9 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   let record = TweakDBInterface.GetObjectActionRecord(evt.actionID);
   if !IsDefined(record) {
     LogBlackwallContagion("missing jump action");
+    if !firstJump {
+      FinishBlackwallContagion(this, true);
+    };
     return false;
   };
 
@@ -150,6 +175,9 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   let cost = 6.0;
   if availableRAM < cost {
     LogBlackwallContagion("insufficient RAM for " + TDBID.ToStringDEBUG(evt.actionID) + " (" + FloatToString(availableRAM) + " available)");
+    if !firstJump {
+      FinishBlackwallContagion(this, true);
+    };
     return false;
   };
 
@@ -168,6 +196,9 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
 
   if !IsDefined(target) {
     LogBlackwallContagion("no eligible target within " + FloatToString(radius) + " m");
+    if !firstJump {
+      FinishBlackwallContagion(this, true);
+    };
     return false;
   };
 
@@ -182,10 +213,7 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Memory, -cost, this, false, false);
   action.RecordSongOfDistressGatewayRAMSpent(cost);
   action.SetCanSkipPayCost(true);
-  if firstJump {
-    this.m_songOfDistressContagionPendingUntil = EngineTime.ToFloat(GameInstance.GetSimTime(game)) + 0.25;
-    StatusEffectHelper.ApplyStatusEffect(this, t"SongOfDistress.BlackwallContagionCooldown", this.GetEntityID());
-  };
+  this.m_songOfDistressContagionActiveUntil = EngineTime.ToFloat(GameInstance.GetSimTime(game)) + BlackwallContagionChainTimeout();
 
   LogBlackwallContagion("jump " + IntToString(evt.number) + " -> " + EntityID.ToDebugString(target.GetEntityID())
     + " (" + FloatToString(nearestDistance) + " m, " + FloatToString(cost) + " RAM)");
