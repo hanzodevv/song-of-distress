@@ -210,13 +210,15 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   action.SetDisableSpread(true);
   action.m_songOfDistressContagionJumpNumber = evt.number;
 
+  let healthCost = cost * Cast<Float>(evt.number);
   pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Memory, -cost, this, false, false);
+  pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Health, -healthCost, this, false, false);
   action.RecordSongOfDistressGatewayRAMSpent(cost);
   action.SetCanSkipPayCost(true);
   this.m_songOfDistressContagionActiveUntil = EngineTime.ToFloat(GameInstance.GetSimTime(game)) + BlackwallContagionChainTimeout();
 
   LogBlackwallContagion("jump " + IntToString(evt.number) + " -> " + EntityID.ToDebugString(target.GetEntityID())
-    + " (" + FloatToString(nearestDistance) + " m, " + FloatToString(cost) + " RAM)");
+    + " (" + FloatToString(nearestDistance) + " m, " + FloatToString(cost) + " RAM, " + FloatToString(healthCost) + " HP)");
   action.ProcessRPGAction(game, target.GetGameplayRoleComponent());
   return true;
 }

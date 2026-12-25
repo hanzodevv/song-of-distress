@@ -27,4 +27,4 @@ SongOfDistress.BlackwallContagionCooldownDuration:
     - $type: gamedataConstantStatModifier_Record
       modifierType: Additive
       statType: BaseStats.MaxDuration
-      value: 120.0
+      value: 55.0
