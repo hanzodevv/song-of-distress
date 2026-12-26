@@ -210,7 +210,8 @@ protected cb func OnSongOfDistressBlackwallContagion(evt: ref<BlackwallContagion
   action.SetDisableSpread(true);
   action.m_songOfDistressContagionJumpNumber = evt.number;
 
-  let healthCost = cost * Cast<Float>(evt.number);
+  // Flat health cost per jump so long chains don't burn V down.
+  let healthCost = cost;
   pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Memory, -cost, this, false, false);
   pools.RequestChangingStatPoolValue(playerID, gamedataStatPoolType.Health, -healthCost, this, false, false);
   action.RecordSongOfDistressGatewayRAMSpent(cost);
